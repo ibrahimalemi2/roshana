@@ -14,7 +14,7 @@ export const RoshnaEmblem: React.FC<RoshnaEmblemProps> = ({
     <div className={`relative inline-flex items-center justify-center ${className}`}>
       {/* Ambient gold glow when animated */}
       {animate && (
-        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#0A1128]/30 via-[#D4AF37]/30 to-[#E5A93C]/30 blur-md animate-pulse" />
+        <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-[#142B4E]/30 via-[#EAA023]/30 to-[#F2B44D]/30 blur-md animate-pulse" />
       )}
       
       <svg

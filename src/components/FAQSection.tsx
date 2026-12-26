@@ -15,7 +15,7 @@ export const FAQSection: React.FC = () => {
     : 'https://wa.me/93780880007?text=Hello%20Roshna%20Volt,%20I%20have%20an%20inquiry%20regarding%20switches%20and%20sockets.';
 
   return (
-    <section id="faq" className="py-20 lg:py-28 bg-[#F8FAFC] dark:bg-[#0A1128] border-b border-[#E2E8F0] dark:border-[#1E293B] transition-colors duration-300 select-none">
+    <section id="faq" className="py-20 lg:py-28 bg-[#FAF7F1] dark:bg-[#142B4E] border-b border-[#E5DED2] dark:border-[#1E293B] transition-colors duration-300 ">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -23,13 +23,13 @@ export const FAQSection: React.FC = () => {
           {/* Left Column: Title and Support Card */}
           <div className="lg:col-span-5 space-y-8">
             <div>
-              <div className="flex items-center gap-2 text-[#D4AF37] text-xs uppercase tracking-[0.2em] font-bold mb-2">
+              <div className="flex items-center gap-2 text-[#EAA023] text-xs uppercase tracking-[0.2em] font-bold mb-2">
                 <span>{t.faq.badge}</span>
-                <span className="w-8 h-[2px] bg-[#D4AF37]" />
+                <span className="w-8 h-[2px] bg-[#EAA023]" />
               </div>
-              <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase text-[#0A1428] dark:text-white tracking-tight">
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-semibold uppercase text-[#18345F] dark:text-white tracking-tight">
                 <span>{t.faq.titlePart1} </span>
-                <span className="text-[#D4AF37]">{t.faq.titlePart2}</span>
+                <span className="text-[#EAA023]">{t.faq.titlePart2}</span>
               </h2>
               <p className="mt-4 font-sans text-sm text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
                 {t.faq.subtitle}
@@ -37,10 +37,10 @@ export const FAQSection: React.FC = () => {
             </div>
 
             {/* Support Box in Deep Navy #0A1128 with Metallic Gold Accents */}
-            <div className="bg-[#0A1128] text-white p-8 rounded-[24px] border border-[#D4AF37]/30 shadow-xl space-y-6">
+            <div className="bg-[#142B4E] text-white p-8 rounded-xl border border-[#EAA023]/30 shadow-xl space-y-6">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-[#D4AF37]" />
-                <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                <Sparkles className="w-5 h-5 text-[#EAA023]" />
+                <h3 className="text-xl sm:text-2xl font-semibold uppercase tracking-tight text-white">
                   {t.faq.contactTitle}
                 </h3>
               </div>
@@ -51,13 +51,13 @@ export const FAQSection: React.FC = () => {
               <div className="space-y-3 pt-2 text-xs">
                 <a
                   href="mailto:info@roshna.co"
-                  className="flex items-center gap-3 text-neutral-200 hover:text-[#D4AF37] font-medium transition-colors"
+                  className="flex items-center gap-3 text-neutral-200 hover:text-[#EAA023] font-medium transition-colors"
                 >
-                  <Mail className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#EAA023] shrink-0" />
                   <span>info@roshna.co</span>
                 </a>
                 <div className="flex items-center gap-3 text-slate-400">
-                  <Clock className="w-4 h-4 text-[#D4AF37] shrink-0" />
+                  <Clock className="w-4 h-4 text-[#EAA023] shrink-0" />
                   <span>{isRtl ? 'شنبه الی پنج‌شنبه: ۸:۳۰ صبح الی ۶:۳۰ شام' : 'Sat–Thu: 8:30 AM – 6:30 PM'}</span>
                 </div>
               </div>
@@ -67,7 +67,7 @@ export const FAQSection: React.FC = () => {
                   href={whatsappFaqUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex-1 text-center py-3 px-4 btn-gold-gradient rounded-full text-xs uppercase font-bold tracking-wider cursor-pointer flex items-center justify-center gap-2 text-[#0A1128]"
+                  className="flex-1 text-center py-3 px-4 btn-gold-gradient rounded-full text-xs uppercase font-bold tracking-wider cursor-pointer flex items-center justify-center gap-2 text-[#142B4E]"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>{t.faq.contactWhatsapp}</span>
@@ -76,7 +76,7 @@ export const FAQSection: React.FC = () => {
                   href={`mailto:info@roshna.co?subject=${encodeURIComponent(
                     isRtl ? 'مشوره و فرمایش سویچ و ساکت روشنا ولت' : 'Roshna Volt Switches & Sockets Consultation'
                   )}`}
-                  className="flex-1 text-center py-3 px-4 bg-[#050814] hover:bg-[#14224D] text-[#D4AF37] border border-[#D4AF37]/40 rounded-full text-xs uppercase font-bold tracking-wider cursor-pointer transition-colors"
+                  className="flex-1 text-center py-3 px-4 bg-[#050814] hover:bg-[#294A7D] text-[#EAA023] border border-[#EAA023]/40 rounded-full text-xs uppercase font-bold tracking-wider cursor-pointer transition-colors"
                 >
                   {t.faq.contactEmail}
                 </a>
@@ -94,20 +94,20 @@ export const FAQSection: React.FC = () => {
                   key={index}
                   className={`rounded-[20px] border transition-all duration-300 overflow-hidden ${
                     isOpen
-                      ? 'bg-white dark:bg-[#0E1838] border-[#D4AF37] shadow-md'
-                      : 'bg-white/80 dark:bg-[#0E1838]/80 border-[#E2E8F0] dark:border-[#1E293B] hover:bg-white dark:hover:bg-[#0E1838]'
+                      ? 'bg-white dark:bg-[#203B64] border-[#EAA023] shadow-md'
+                      : 'bg-white/80 dark:bg-[#203B64]/80 border-[#E5DED2] dark:border-[#1E293B] hover:bg-white dark:hover:bg-[#203B64]'
                   }`}
                 >
                   <button
-                    onClick={() => toggleFAQ(index)}
+                    onClick={() => toggleFAQ(index)} aria-expanded={isOpen}
                     className="w-full text-left rtl:text-right p-6 sm:p-7 flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                   >
-                    <span className="text-base sm:text-lg font-bold text-[#0A1428] dark:text-white">
+                    <span className="text-base sm:text-lg font-bold text-[#18345F] dark:text-white">
                       {faq.question}
                     </span>
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-300 ${
-                        isOpen ? 'bg-[#0A1128] text-[#D4AF37] rotate-180' : 'bg-[#F8FAFC] dark:bg-[#0A1128] text-[#0A1128] dark:text-white'
+                        isOpen ? 'bg-[#142B4E] text-[#EAA023] rotate-180' : 'bg-[#FAF7F1] dark:bg-[#142B4E] text-[#142B4E] dark:text-white'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -115,11 +115,11 @@ export const FAQSection: React.FC = () => {
                   </button>
 
                   {isOpen && (
-                    <div className="px-6 sm:px-7 pb-6 pt-0 border-t border-[#E2E8F0] dark:border-[#1E293B] animate-fadeIn">
+                    <div className="px-6 sm:px-7 pb-6 pt-0 border-t border-[#E5DED2] dark:border-[#1E293B] animate-fadeIn">
                       <p className="font-sans-body text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-light leading-relaxed pt-4">
                         {faq.answer}
                       </p>
-                      <div className="mt-4 inline-block px-3 py-1 rounded-full bg-[#F8FAFC] dark:bg-[#0A1128] text-[10px] uppercase tracking-wider font-bold text-[#D4AF37] border border-[#D4AF37]/30">
+                      <div className="mt-4 inline-block px-3 py-1 rounded-full bg-[#FAF7F1] dark:bg-[#142B4E] text-[10px] uppercase tracking-wider font-bold text-[#EAA023] border border-[#EAA023]/30">
                         {faq.category}
                       </div>
                     </div>

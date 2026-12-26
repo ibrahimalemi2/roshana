@@ -32,38 +32,38 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 md:p-12 overflow-y-auto bg-black/60 backdrop-blur-xs animate-fadeIn select-none">
+    <div className="fixed inset-0 z-50 flex items-start justify-center p-4 sm:p-6 md:p-12 overflow-y-auto bg-black/60 backdrop-blur-xs animate-fadeIn ">
       {/* Backdrop close */}
       <div className="fixed inset-0" onClick={onClose} />
 
       <div 
         dir={isRtl ? 'rtl' : 'ltr'}
-        className="relative bg-white dark:bg-[#0E1838] w-full max-w-2xl rounded-[28px] overflow-hidden shadow-2xl border border-[#E2E8F0] dark:border-[#1E293B] z-10 p-6 sm:p-8 space-y-6 transition-colors text-left rtl:text-right"
+        className="relative bg-white dark:bg-[#203B64] w-full max-w-2xl rounded-[28px] overflow-hidden shadow-2xl border border-[#E5DED2] dark:border-[#1E293B] z-10 p-6 sm:p-8 space-y-6 transition-colors text-left rtl:text-right"
       >
         {/* Search input header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#E2E8F0] dark:border-[#1E293B]">
+        <div className="flex items-center justify-between pb-4 border-b border-[#E5DED2] dark:border-[#1E293B]">
           <div className="flex items-center gap-3 flex-1">
-            <Search className="w-5 h-5 text-[#D4AF37] shrink-0" />
+            <Search className="w-5 h-5 text-[#EAA023] shrink-0" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isRtl ? "جستجوی سویچ، ساکت یا مواد ساخت..." : "Search switches, sockets, materials..."}
               autoFocus
-              className="w-full bg-transparent text-sm sm:text-base text-[#0A1128] dark:text-white placeholder-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-sm sm:text-base text-[#142B4E] dark:text-white placeholder-slate-400 focus:outline-none"
             />
           </div>
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="text-slate-400 hover:text-[#0A1128] dark:hover:text-white mr-3 rtl:mr-0 rtl:ml-3 transition-colors cursor-pointer"
+              className="text-slate-400 hover:text-[#142B4E] dark:hover:text-white mr-3 rtl:mr-0 rtl:ml-3 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           )}
           <button
             onClick={onClose}
-            className="p-1.5 rounded-full hover:bg-[#F8FAFC] dark:hover:bg-[#14224D] text-slate-400 hover:text-[#0A1128] dark:hover:text-white transition-colors cursor-pointer"
+            className="p-1.5 rounded-full hover:bg-[#FAF7F1] dark:hover:bg-[#294A7D] text-slate-400 hover:text-[#142B4E] dark:hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -87,21 +87,21 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                     onSelectProduct(item);
                     onClose();
                   }}
-                  className="group flex items-center justify-between p-3.5 rounded-2xl hover:bg-[#F8FAFC] dark:hover:bg-[#0A1128] transition-all cursor-pointer border border-transparent hover:border-[#D4AF37]/40"
+                  className="group flex items-center justify-between p-3.5 rounded-2xl hover:bg-[#FAF7F1] dark:hover:bg-[#142B4E] transition-all cursor-pointer border border-transparent hover:border-[#EAA023]/40"
                 >
                   <div className="flex items-center gap-4">
                     <img
                       src={item.image}
                       alt={itemName}
-                      className="w-16 h-16 rounded-xl object-cover bg-[#F8FAFC] dark:bg-[#050814] border border-[#E2E8F0] dark:border-[#1E293B]"
+                      className="w-16 h-16 rounded-xl object-cover bg-[#FAF7F1] dark:bg-[#050814] border border-[#E5DED2] dark:border-[#1E293B]"
                     />
                     <div>
-                      <span className="text-[10px] uppercase tracking-wider text-[#D4AF37] font-bold">
+                      <span className="text-[10px] uppercase tracking-wider text-[#EAA023] font-bold">
                         {item.category.toLowerCase().includes('switch')
                           ? (isRtl ? 'سویچ' : 'Switch')
                           : (isRtl ? 'ساکت برق' : 'Power Socket')}
                       </span>
-                      <h4 className="font-serif-heading text-lg font-medium text-[#0A1128] dark:text-white group-hover:text-[#D4AF37] transition-colors">
+                      <h4 className="font-serif-heading text-lg font-medium text-[#142B4E] dark:text-white group-hover:text-[#EAA023] transition-colors">
                         {itemName}
                       </h4>
                       <p className="text-xs text-slate-500 line-clamp-1">{item.material}</p>
@@ -109,10 +109,10 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   </div>
 
                   <div className="text-right rtl:text-left flex items-center gap-3">
-                    <span className="font-serif-heading text-base font-semibold text-[#0A1128] dark:text-white">
+                    <span className="font-serif-heading text-base font-semibold text-[#142B4E] dark:text-white">
                       {item.price === 90.01 ? '90.01' : item.price.toLocaleString()} {isRtl ? 'افغانی' : 'AFN'}
                     </span>
-                    <div className="w-8 h-8 rounded-full bg-[#F8FAFC] dark:bg-[#0A1128] group-hover:bg-[#0A1128] dark:group-hover:bg-[#D4AF37] group-hover:text-[#D4AF37] dark:group-hover:text-[#0A1128] text-[#0A1128] dark:text-white flex items-center justify-center transition-colors border border-[#E2E8F0] dark:border-[#1E293B]">
+                    <div className="w-8 h-8 rounded-full bg-[#FAF7F1] dark:bg-[#142B4E] group-hover:bg-[#142B4E] dark:group-hover:bg-[#EAA023] group-hover:text-[#EAA023] dark:group-hover:text-[#142B4E] text-[#142B4E] dark:text-white flex items-center justify-center transition-colors border border-[#E5DED2] dark:border-[#1E293B]">
                       <ArrowRight className={`w-3.5 h-3.5 ${isRtl ? 'rotate-180' : ''}`} />
                     </div>
                   </div>

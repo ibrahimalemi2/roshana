@@ -76,10 +76,10 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full transition-all duration-300 select-none shadow-xs">
+    <header className="sticky top-0 z-40 w-full transition-all duration-300  shadow-xs">
       {/* 0. Top Utility Bar (Deep Navy #0A1428) */}
-      <div className="bg-[#0A1428] text-white text-[11px] py-1.5 px-3 sm:px-6 lg:px-10 border-b border-white/10 flex items-center justify-between overflow-hidden">
-        <div className="flex items-center gap-2 uppercase tracking-wider text-[#D4AF37] font-semibold text-[10px] sm:text-[11px] truncate">
+      <div className="bg-[#18345F] text-white text-[11px] py-1.5 px-3 sm:px-6 lg:px-10 border-b border-white/10 flex items-center justify-between overflow-hidden">
+        <div className="flex items-center gap-2 uppercase tracking-wider text-[#EAA023] font-semibold text-[10px] sm:text-[11px] truncate">
           <span>{isRtl ? 'به روشنا ولت خوش آمدید — سویچ و ساکت با کیفیت عالی' : 'WELCOME TO ROSHNA VOLT — SWITCH TO QUALITY'}</span>
         </div>
         <div className="hidden sm:flex items-center gap-3 text-slate-300 uppercase tracking-widest text-[10px] flex-shrink-0">
@@ -95,14 +95,14 @@ export const Header: React.FC<HeaderProps> = ({
       <nav
         className={`w-full transition-all duration-300 ${isDark
             ? isScrolled
-              ? 'bg-[#0A1428]/95 backdrop-blur-md shadow-lg border-b border-[#1E293B]'
-              : 'bg-[#0A1428] border-b border-[#1E293B]/80 text-white'
+              ? 'bg-[#18345F]/95 backdrop-blur-md shadow-lg border-b border-[#1E293B]'
+              : 'bg-[#18345F] border-b border-[#1E293B]/80 text-white'
             : isScrolled
-              ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-[#E2E8F0]'
-              : 'bg-white border-b border-[#E2E8F0] text-[#0A1428]'
+              ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-[#E5DED2]'
+              : 'bg-white border-b border-[#E5DED2] text-[#18345F]'
           }`}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className={`max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-10 h-16 ${isScrolled ? "sm:h-[68px]" : "sm:h-20"} flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300`}>
 
           {/* 1. Left Logo Brand Cluster */}
           <div className="flex items-center flex-shrink-0">
@@ -112,11 +112,11 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Roshna Home"
             >
               {/* Primary Wordmark */}
-              <div className="h-7 sm:h-9 flex items-center flex-shrink-0">
+              <div className="h-7 sm:h-10 flex items-center flex-shrink-0">
                 <img
                   src={isDark ? '/assets/roshna-logo-1024-white.png' : '/assets/roshna-logo-1024.png'}
                   alt="ROSHNA"
-                  className="h-7 sm:h-9 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-7 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="eager"
                   decoding="async"
                 />
@@ -125,23 +125,24 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* 2. Centered Navigation Links (Desktop) */}
-          <div className="hidden md:flex items-center gap-5 lg:gap-7 xl:gap-8 flex-shrink-0">
+          <div className="hidden xl:flex items-center gap-3 2xl:gap-5 flex-shrink-0">
             {navLinks.map((link) => {
               const isActive = activeSection === link.target;
               return (
                 <button
                   key={link.target}
                   onClick={() => handleLinkClick(link.target)}
-                  className={`text-xs xl:text-sm uppercase tracking-wider font-bold transition-all relative py-2 whitespace-nowrap flex-shrink-0 cursor-pointer group ${isActive
-                      ? 'text-[#0A1428] dark:text-[#D4AF37]'
+                  aria-current={isActive ? "location" : undefined}
+                  className={`text-xs 2xl:text-sm font-semibold tracking-normal transition-all relative py-2 whitespace-nowrap flex-shrink-0 cursor-pointer group ${isActive
+                      ? 'text-[#18345F] dark:text-[#EAA023]'
                       : isDark
-                        ? 'text-slate-300 hover:text-[#D4AF37]'
-                        : 'text-[#0A1128]/85 hover:text-[#0A1128]'
+                        ? 'text-slate-300 hover:text-[#EAA023]'
+                        : 'text-[#142B4E]/85 hover:text-[#142B4E]'
                     }`}
                 >
                   <span>{link.label}</span>
                   <span
-                    className={`absolute bottom-0 left-0 h-[2.5px] transition-all duration-300 ease-out ${isActive ? 'w-full bg-[#D4AF37]' : 'w-0 bg-[#D4AF37] group-hover:w-full'
+                    className={`absolute bottom-0 left-0 h-[2.5px] transition-all duration-300 ease-out ${isActive ? 'w-full bg-[#EAA023]' : 'w-0 bg-[#EAA023] group-hover:w-full'
                       }`}
                   />
                 </button>
@@ -155,18 +156,18 @@ export const Header: React.FC<HeaderProps> = ({
             {/* BRAND DARK MODE TOGGLE */}
             <button
               onClick={toggleTheme}
-              className={`relative inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-full border transition-all duration-300 flex-shrink-0 cursor-pointer select-none group ${isDark
-                  ? 'bg-[#0E1838] border-[#D4AF37]/50 text-[#D4AF37] hover:bg-[#14224D] shadow-sm shadow-[#D4AF37]/15'
-                  : 'bg-white border-[#E2E8F0] text-[#0A1128] hover:border-[#D4AF37] hover:text-[#D4AF37] shadow-xs'
+              className={`relative inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-1.5 rounded-full border transition-all duration-300 flex-shrink-0 cursor-pointer  group ${isDark
+                  ? 'bg-[#203B64] border-[#EAA023]/50 text-[#EAA023] hover:bg-[#294A7D] shadow-sm shadow-[#EAA023]/15'
+                  : 'bg-white border-[#E5DED2] text-[#142B4E] hover:border-[#EAA023] hover:text-[#EAA023] shadow-xs'
                 }`}
               aria-label={isDark ? 'Switch to Light Mode' : 'Switch to Brand Deep Navy Mode'}
               title={isDark ? 'Theme: Brand Deep Navy (#0A1128) • Click for Light Mode' : 'Theme: Light Mode • Click for Brand Deep Navy Dark (#0A1128)'}
             >
               <span className="relative w-4 h-4 flex items-center justify-center">
                 {isDark ? (
-                  <Sun className="w-3.5 h-3.5 text-[#D4AF37] group-hover:rotate-45 transition-transform duration-300" />
+                  <Sun className="w-3.5 h-3.5 text-[#EAA023] group-hover:rotate-45 transition-transform duration-300" />
                 ) : (
-                  <Moon className="w-3.5 h-3.5 text-[#0A1128] group-hover:-rotate-12 transition-transform duration-300" />
+                  <Moon className="w-3.5 h-3.5 text-[#142B4E] group-hover:-rotate-12 transition-transform duration-300" />
                 )}
               </span>
               <span className="text-[11px] font-semibold tracking-wider uppercase hidden sm:inline">
@@ -177,14 +178,14 @@ export const Header: React.FC<HeaderProps> = ({
             {/* DUAL LANGUAGE TOGGLE (EN / FA) */}
             <button
               onClick={toggleLanguage}
-              className={`relative inline-flex items-center gap-1 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-full border transition-all duration-300 flex-shrink-0 cursor-pointer select-none group ${isDark
-                  ? 'bg-[#0E1838] border-[#D4AF37]/40 text-[#D4AF37] hover:bg-[#14224D] shadow-xs'
-                  : 'bg-white border-[#E2E8F0] text-[#0A1128] hover:border-[#D4AF37] hover:text-[#D4AF37] shadow-xs'
+              className={`relative inline-flex items-center gap-1 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-full border transition-all duration-300 flex-shrink-0 cursor-pointer  group ${isDark
+                  ? 'bg-[#203B64] border-[#EAA023]/40 text-[#EAA023] hover:bg-[#294A7D] shadow-xs'
+                  : 'bg-white border-[#E5DED2] text-[#142B4E] hover:border-[#EAA023] hover:text-[#EAA023] shadow-xs'
                 }`}
               aria-label={language === 'en' ? 'تغییر به زبان دری' : 'Switch to English'}
               title={language === 'en' ? 'تغییر زبان به دری' : 'Switch to English'}
             >
-              <Globe className="w-3.5 h-3.5 text-[#D4AF37] group-hover:rotate-45 transition-transform duration-300" />
+              <Globe className="w-3.5 h-3.5 text-[#EAA023] group-hover:rotate-45 transition-transform duration-300" />
               <span className="text-[10px] sm:text-[11px] font-bold tracking-wider uppercase">
                 {language === 'en' ? 'دری' : 'EN'}
               </span>
@@ -193,9 +194,9 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Search Trigger (Hidden on tiny screens, accessible in drawer) */}
             <button
               onClick={onOpenSearch}
-              className={`p-2 sm:p-2.5 rounded-full transition-colors hidden xs:flex items-center justify-center flex-shrink-0 cursor-pointer ${isDark
-                  ? 'text-white hover:bg-[#0E1838] hover:text-[#D4AF37]'
-                  : 'text-[#0A1128] hover:bg-[#F8FAFC] hover:text-[#D4AF37]'
+              className={`p-2 sm:p-2.5 rounded-full transition-colors inline-flex items-center justify-center flex-shrink-0 cursor-pointer ${isDark
+                  ? 'text-white hover:bg-[#203B64] hover:text-[#EAA023]'
+                  : 'text-[#142B4E] hover:bg-[#FAF7F1] hover:text-[#EAA023]'
                 }`}
               aria-label="Search collection"
               title="Search collection"
@@ -207,15 +208,15 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               onClick={onOpenCart}
               className={`relative p-2 sm:p-2.5 rounded-full transition-colors flex items-center justify-center flex-shrink-0 cursor-pointer ${isDark
-                  ? 'text-white hover:bg-[#0E1838] hover:text-[#D4AF37]'
-                  : 'text-[#0A1128] hover:bg-[#F8FAFC] hover:text-[#D4AF37]'
+                  ? 'text-white hover:bg-[#203B64] hover:text-[#EAA023]'
+                  : 'text-[#142B4E] hover:bg-[#FAF7F1] hover:text-[#EAA023]'
                 }`}
               aria-label="Shopping bag"
               title="Shopping bag"
             >
               <ShoppingBag className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
               {totalCartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 rtl:-left-0.5 rtl:right-auto bg-[#0A1128] text-[#D4AF37] text-[10px] font-bold w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border-2 border-[#D4AF37] shadow-xs">
+                <span className="absolute -top-0.5 -right-0.5 rtl:-left-0.5 rtl:right-auto bg-[#142B4E] text-[#EAA023] text-[10px] font-bold w-4.5 h-4.5 sm:w-5 sm:h-5 rounded-full flex items-center justify-center border-2 border-[#EAA023] shadow-xs">
                   {totalCartCount}
                 </span>
               )}
@@ -228,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : "https://wa.me/93780880007?text=Hello%20Roshna%20Volt,%20I%20would%20like%20to%20inquire%20about%20your%20switches%20and%20sockets%20collection."}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden md:inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase px-3.5 py-2 rounded-lg bg-[#0A1428] text-white hover:bg-[#14224D] transition-all shadow-xs hover:shadow-md whitespace-nowrap flex-shrink-0 cursor-pointer group"
+              className="hidden xl:inline-flex items-center gap-2 text-xs font-bold tracking-wider uppercase px-3.5 py-2 rounded-lg bg-[#18345F] text-white hover:bg-[#294A7D] transition-all shadow-xs hover:shadow-md whitespace-nowrap flex-shrink-0 cursor-pointer group"
               title="Chat with Roshna on WhatsApp"
               aria-label="Chat on WhatsApp"
             >
@@ -239,13 +240,13 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Hamburger Menu Toggle (Mobile & Tablet) */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 sm:p-2.5 rounded-full transition-colors md:hidden focus:outline-none flex-shrink-0 cursor-pointer border ${isDark
-                  ? 'bg-[#0E1838] border-[#1E293B] text-white hover:border-[#D4AF37]/50'
-                  : 'bg-white border-[#E2E8F0] text-[#0A1128] hover:border-[#D4AF37]'
+              className={`p-2 sm:p-2.5 rounded-full transition-colors xl:hidden focus:outline-none flex-shrink-0 cursor-pointer border ${isDark
+                  ? 'bg-[#203B64] border-[#1E293B] text-white hover:border-[#EAA023]/50'
+                  : 'bg-white border-[#E5DED2] text-[#142B4E] hover:border-[#EAA023]'
                 }`}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
-              {mobileMenuOpen ? <X className="w-5 h-5 text-[#D4AF37]" /> : <Menu className="w-5 h-5" />}
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#EAA023]" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -255,13 +256,13 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div
           dir={isRtl ? 'rtl' : 'ltr'}
-          className={`fixed inset-0 z-50 md:hidden flex flex-col justify-between animate-fadeIn select-none ${
-            isDark ? 'bg-[#0A1128] text-white' : 'bg-white text-[#0A1128]'
+          className={`fixed inset-0 z-50 xl:hidden flex flex-col justify-between animate-fadeIn  ${
+            isDark ? 'bg-[#142B4E] text-white' : 'bg-white text-[#142B4E]'
           }`}
         >
           {/* Top Bar inside Mobile Drawer */}
           <div className={`px-4 sm:px-6 h-16 border-b flex items-center justify-between ${
-            isDark ? 'border-[#1E293B] bg-[#070D1E]' : 'border-[#E2E8F0] bg-[#F8FAFC]'
+            isDark ? 'border-[#1E293B] bg-[#070D1E]' : 'border-[#E5DED2] bg-[#FAF7F1]'
           }`}>
             <button
               onClick={() => handleLinkClick('hero')}
@@ -277,12 +278,12 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={() => setMobileMenuOpen(false)}
               className={`w-9 h-9 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
                 isDark
-                  ? 'bg-[#0E1838] border-[#1E293B] text-white hover:text-[#D4AF37]'
-                  : 'bg-white border-[#E2E8F0] text-[#0A1128] hover:text-[#D4AF37]'
+                  ? 'bg-[#203B64] border-[#1E293B] text-white hover:text-[#EAA023]'
+                  : 'bg-white border-[#E5DED2] text-[#142B4E] hover:text-[#EAA023]'
               }`}
               aria-label="Close menu"
             >
-              <X className="w-5 h-5 text-[#D4AF37]" />
+              <X className="w-5 h-5 text-[#EAA023]" />
             </button>
           </div>
 
@@ -290,11 +291,11 @@ export const Header: React.FC<HeaderProps> = ({
           <div className="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
             {/* Quick Preferences Bar inside Drawer */}
             <div className={`p-3 rounded-2xl border flex items-center justify-between ${
-              isDark ? 'bg-[#0E1838]/80 border-[#1E293B]' : 'bg-[#F1F5F9] border-[#E2E8F0]'
+              isDark ? 'bg-[#203B64]/80 border-[#1E293B]' : 'bg-[#F1F5F9] border-[#E5DED2]'
             }`}>
               <div className="flex items-center gap-2">
                 <RoshnaEmblem className="w-5 h-5" />
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#EAA023]">
                   {isRtl ? 'روشنا ولت' : 'Roshna Volt'}
                 </span>
               </div>
@@ -304,8 +305,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={toggleTheme}
                   className={`p-1.5 rounded-full border text-xs flex items-center gap-1 px-2.5 cursor-pointer ${
                     isDark
-                      ? 'bg-[#0A1128] border-[#D4AF37]/40 text-[#D4AF37]'
-                      : 'bg-white border-[#E2E8F0] text-[#0A1128]'
+                      ? 'bg-[#142B4E] border-[#EAA023]/40 text-[#EAA023]'
+                      : 'bg-white border-[#E5DED2] text-[#142B4E]'
                   }`}
                 >
                   {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
@@ -317,11 +318,11 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={toggleLanguage}
                   className={`p-1.5 rounded-full border text-xs flex items-center gap-1 px-2.5 cursor-pointer ${
                     isDark
-                      ? 'bg-[#0A1128] border-[#D4AF37]/40 text-[#D4AF37]'
-                      : 'bg-white border-[#E2E8F0] text-[#0A1128]'
+                      ? 'bg-[#142B4E] border-[#EAA023]/40 text-[#EAA023]'
+                      : 'bg-white border-[#E5DED2] text-[#142B4E]'
                   }`}
                 >
-                  <Globe className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Globe className="w-3.5 h-3.5 text-[#EAA023]" />
                   <span className="text-[10px] font-bold uppercase">{language === 'en' ? 'دری' : 'EN'}</span>
                 </button>
               </div>
@@ -337,14 +338,14 @@ export const Header: React.FC<HeaderProps> = ({
                     onClick={() => handleLinkClick(link.target)}
                     className={`w-full py-3 px-4 rounded-xl text-left rtl:text-right font-serif-heading text-xl sm:text-2xl flex items-center justify-between transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#D4AF37]/15 text-[#D4AF37] font-bold'
+                        ? 'bg-[#EAA023]/15 text-[#EAA023] font-bold'
                         : isDark
-                          ? 'text-slate-200 hover:bg-white/5 hover:text-[#D4AF37]'
-                          : 'text-[#0A1128] hover:bg-slate-100 hover:text-[#D4AF37]'
+                          ? 'text-slate-200 hover:bg-white/5 hover:text-[#EAA023]'
+                          : 'text-[#142B4E] hover:bg-slate-100 hover:text-[#EAA023]'
                     }`}
                   >
                     <span>{link.label}</span>
-                    <ArrowRight className={`w-4 h-4 text-[#D4AF37] transition-transform ${
+                    <ArrowRight className={`w-4 h-4 text-[#EAA023] transition-transform ${
                       isRtl ? 'rotate-180' : ''
                     } ${isActive ? 'opacity-100' : 'opacity-40'}`} />
                   </button>
@@ -362,11 +363,11 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className={`w-full py-3 px-4 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   isDark
-                    ? 'border-[#1E293B] bg-[#0E1838] text-white hover:border-[#D4AF37]/60'
-                    : 'border-[#E2E8F0] bg-white text-[#0A1128] hover:border-[#D4AF37]'
+                    ? 'border-[#1E293B] bg-[#203B64] text-white hover:border-[#EAA023]/60'
+                    : 'border-[#E5DED2] bg-white text-[#142B4E] hover:border-[#EAA023]'
                 }`}
               >
-                <Search className="w-4 h-4 text-[#D4AF37]" />
+                <Search className="w-4 h-4 text-[#EAA023]" />
                 <span>{isRtl ? 'جستجوی محصولات و مدل‌ها' : 'Search Electrical Catalog'}</span>
               </button>
 
@@ -378,11 +379,11 @@ export const Header: React.FC<HeaderProps> = ({
                 rel="noopener noreferrer"
                 className={`w-full py-3 px-4 rounded-xl border flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   isDark
-                    ? 'border-[#D4AF37]/40 bg-[#D4AF37]/10 text-[#D4AF37] hover:bg-[#D4AF37]/20'
-                    : 'border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#0A1128] hover:bg-[#D4AF37]/20'
+                    ? 'border-[#EAA023]/40 bg-[#EAA023]/10 text-[#EAA023] hover:bg-[#EAA023]/20'
+                    : 'border-[#EAA023]/50 bg-[#EAA023]/10 text-[#142B4E] hover:bg-[#EAA023]/20'
                 }`}
               >
-                <FileDown className="w-4 h-4 text-[#D4AF37]" />
+                <FileDown className="w-4 h-4 text-[#EAA023]" />
                 <span>{isRtl ? 'دانلود کاتالوگ رسمی (PDF)' : 'Download Catalog (PDF)'}</span>
               </a>
 
@@ -403,9 +404,9 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Drawer Footer Contact Bar */}
           <div className={`p-4 border-t text-center text-xs space-y-1 ${
-            isDark ? 'border-[#1E293B] bg-[#070D1E] text-slate-400' : 'border-[#E2E8F0] bg-[#F8FAFC] text-slate-500'
+            isDark ? 'border-[#1E293B] bg-[#070D1E] text-slate-400' : 'border-[#E5DED2] bg-[#FAF7F1] text-slate-500'
           }`}>
-            <p className="font-semibold text-[#D4AF37]">
+            <p className="font-semibold text-[#EAA023]">
               {isRtl ? 'روشنا ولت — سویچ و ساکت ساختمانی' : 'Roshna Volt Hardware'}
             </p>
             <p className="text-[11px]">

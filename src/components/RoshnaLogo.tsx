@@ -17,7 +17,7 @@ export const RoshnaLogo: React.FC<RoshnaLogoProps> = ({
     : '/assets/roshna-logo-1024.png';
 
   return (
-    <div className="inline-flex flex-col items-start select-none">
+    <div className="inline-flex flex-col items-start ">
       <img
         src={logoSrc}
         alt="ROSHNA"
@@ -29,7 +29,7 @@ export const RoshnaLogo: React.FC<RoshnaLogoProps> = ({
       {showSubtext && (
         <div
           className={`flex items-center gap-2 mt-1 tracking-[0.25em] text-[9px] uppercase font-bold ${
-            isWhite ? 'text-[#D4AF37]' : 'text-[#0A1428]'
+            isWhite ? 'text-[#EAA023]' : 'text-[#18345F]'
           }`}
         >
           <span>SWITCH TO QUALITY</span>

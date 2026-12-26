@@ -29,22 +29,22 @@ export const SocialProofStats: React.FC = () => {
   ];
 
   return (
-    <section id="reviews" className="py-6 sm:py-8 lg:py-10 bg-[#F8FAFC] dark:bg-[#0A1128] border-b border-[#E2E8F0] dark:border-[#1E293B] relative overflow-hidden transition-colors duration-300 select-none">
+    <section id="reviews" className="py-6 sm:py-8 lg:py-10 bg-[#FAF7F1] dark:bg-[#142B4E] border-b border-[#E5DED2] dark:border-[#1E293B] relative overflow-hidden transition-colors duration-300 ">
       
       {/* Background ambient gold accents */}
-      <div className="absolute -top-40 right-0 w-96 h-96 rounded-full bg-[#D4AF37]/10 blur-3xl pointer-events-none" />
+      <div className="absolute -top-40 right-0 w-96 h-96 rounded-full bg-[#EAA023]/10 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <span className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-bold block mb-2">
+          <span className="text-xs uppercase tracking-[0.2em] text-[#EAA023] font-bold block mb-2">
             {t.reviews.badge}
           </span>
 
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase text-[#0A1428] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-semibold uppercase text-[#18345F] dark:text-white tracking-tight">
             <span>{t.reviews.titlePart1} </span>
-            <span className="text-[#D4AF37]">{t.reviews.titlePart2}</span>
+            <span className="text-[#EAA023]">{t.reviews.titlePart2}</span>
           </h2>
 
           <p className="mt-2.5 font-sans text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 font-normal">
@@ -57,17 +57,17 @@ export const SocialProofStats: React.FC = () => {
           {t.reviews.testimonials.map((test) => (
             <div
               key={test.id}
-              className="bg-white dark:bg-[#0E1838] rounded-[22px] p-5 sm:p-6 border border-[#E2E8F0] dark:border-[#1E293B] shadow-xs hover:shadow-xl hover:border-[#D4AF37] dark:hover:border-[#D4AF37] transition-all duration-300 flex flex-col justify-between relative group"
+              className="bg-white dark:bg-[#203B64] rounded-[22px] p-5 sm:p-6 border border-[#E5DED2] dark:border-[#1E293B] shadow-xs hover:shadow-xl hover:border-[#EAA023] dark:hover:border-[#EAA023] transition-all duration-300 flex flex-col justify-between relative group"
             >
               <div className="space-y-3">
                 {/* Rating Stars & Quote Icon */}
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-1 rtl:space-x-reverse text-[#D4AF37]">
+                  <div className="flex items-center space-x-1 rtl:space-x-reverse text-[#EAA023]">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current text-[#D4AF37]" />
+                      <Star key={i} className="w-3.5 h-3.5 fill-current text-[#EAA023]" />
                     ))}
                   </div>
-                  <Quote className="w-7 h-7 text-[#D4AF37]/30 group-hover:text-[#D4AF37] transition-colors" />
+                  <Quote className="w-7 h-7 text-[#EAA023]/30 group-hover:text-[#EAA023] transition-colors" />
                 </div>
 
                 {/* Quote text */}
@@ -77,18 +77,18 @@ export const SocialProofStats: React.FC = () => {
               </div>
 
               {/* Author Info */}
-              <div className="pt-4 mt-4 border-t border-[#E2E8F0] dark:border-[#1E293B] flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#D4AF37]/15 to-[#D4AF37]/5 dark:from-[#D4AF37]/20 dark:to-[#D4AF37]/5 border-2 border-[#D4AF37]/40 flex items-center justify-center text-[#D4AF37] shrink-0 group-hover:border-[#D4AF37] group-hover:bg-[#D4AF37]/20 transition-all duration-300 shadow-xs">
-                  <User className="w-5 h-5 text-[#D4AF37]" strokeWidth={1.8} />
+              <div className="pt-4 mt-4 border-t border-[#E5DED2] dark:border-[#1E293B] flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#EAA023]/15 to-[#EAA023]/5 dark:from-[#EAA023]/20 dark:to-[#EAA023]/5 border-2 border-[#EAA023]/40 flex items-center justify-center text-[#EAA023] shrink-0 group-hover:border-[#EAA023] group-hover:bg-[#EAA023]/20 transition-all duration-300 shadow-xs">
+                  <User className="w-5 h-5 text-[#EAA023]" strokeWidth={1.8} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <h3 className="text-xs font-bold text-[#0A1128] dark:text-white truncate">
+                    <h3 className="text-xs font-bold text-[#142B4E] dark:text-white truncate">
                       {test.name}
                     </h3>
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#EAA023] shrink-0" />
                   </div>
-                  <p className="text-[11px] text-[#D4AF37] font-sans font-semibold truncate">
+                  <p className="text-[11px] text-[#EAA023] font-sans font-semibold truncate">
                     {test.role}
                   </p>
                   <p className="text-[10px] text-slate-400 font-sans mt-0.5 truncate">
@@ -101,20 +101,18 @@ export const SocialProofStats: React.FC = () => {
         </div>
 
         {/* 4-Column Metrics Counter Grid (Deep Navy #0A1128 with Warm Metallic Gold #D4AF37) */}
-        <div className="bg-[#0A1128] text-white rounded-[24px] p-6 sm:p-8 border border-[#D4AF37]/30 shadow-2xl relative overflow-hidden">
+        <div className="v4-metrics bg-[#142B4E] text-white rounded-xl p-6 sm:p-8 border border-[#EAA023]/30 shadow-2xl relative overflow-hidden">
           {/* Subtle metallic gold top border line */}
-          <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#D4AF37] via-[#E5A93C] to-[#B8860B]" />
+          <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#EAA023] via-[#F2B44D] to-[#9B610B]" />
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 divide-y lg:divide-y-0 lg:divide-x rtl:lg:divide-x-reverse divide-[#D4AF37]/20">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 ">
             {metricItems.map((metric, idx) => (
               <div
                 key={idx}
-                className={`flex flex-col justify-center text-center px-4 ${
-                  idx > 0 ? 'pt-6 lg:pt-0' : ''
-                }`}
+                className="flex flex-col justify-center text-center px-4"
               >
                 {/* Metric Value in Warm Metallic Gold */}
-                <span className="font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#D4AF37] mb-2 font-sans">
+                <span className="font-semibold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-[#EAA023] mb-2 font-sans">
                   {metric.value}
                 </span>
 

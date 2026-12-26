@@ -20,20 +20,27 @@ import { PRODUCTS } from './data/furnitureData';
 import { Product, CartItem } from './types';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import { Check } from 'lucide-react';
+import { Check, Home, LayoutGrid, Search, ShoppingBag, MessageCircle } from 'lucide-react';
 
 function MainAppContent() {
   const { isDark } = useTheme();
   const { isRtl, t } = useLanguage();
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(false);
 
-  const [cart, setCart] = useState<CartItem[]>([
-    {
-      product: PRODUCTS[0],
-      quantity: 1,
-      selectedColor: 'Pure Matte White'
-    }
-  ]);
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('roshna_cart_v2') || '[]');
+      if (!Array.isArray(saved)) return [];
+      return saved.flatMap((item) => {
+        const product = PRODUCTS.find(p => p.id === item.productId);
+        return product && Number.isInteger(item.quantity) && item.quantity > 0 && product.colorOptions.some(c => c.name === item.selectedColor)
+          ? [{ product, quantity: item.quantity, selectedColor: item.selectedColor }] : [];
+      });
+    } catch { return []; }
+  });
+  React.useEffect(() => {
+    try { localStorage.setItem('roshna_cart_v2', JSON.stringify(cart.map(({ product, quantity, selectedColor }) => ({ productId: product.id, quantity, selectedColor })))); } catch {}
+  }, [cart]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
@@ -54,7 +61,7 @@ function MainAppContent() {
       );
       if (existingIndex > -1) {
         const updated = [...prevCart];
-        updated[existingIndex].quantity += 1;
+        updated[existingIndex] = { ...updated[existingIndex], quantity: updated[existingIndex].quantity + 1 };
         return updated;
       } else {
         return [...prevCart, { product, quantity: 1, selectedColor }];
@@ -87,7 +94,7 @@ function MainAppContent() {
 
   const handleCheckout = () => {
     showToast(isRtl ? 'جزئیات فرمایش شما آماده گردید و در واتس‌اپ باز شد.' : 'Your order details have been prepared and opened in WhatsApp.');
-    setCart([]);
+
   };
 
   const handleNavigate = (sectionId: string) => {
@@ -99,8 +106,8 @@ function MainAppContent() {
 
   return (
     <div
-      className={`min-h-screen font-sans-body relative selection:bg-[#0A1428] selection:text-[#D4AF37] dark:selection:bg-[#D4AF37] dark:selection:text-[#0A1428] transition-colors duration-300 ${
-        isDark ? 'bg-[#0A1428] text-white' : 'bg-[#F8FAFC] text-[#0A1428]'
+      className={`min-h-screen font-sans-body relative selection:bg-[#18345F] selection:text-[#EAA023] dark:selection:bg-[#EAA023] dark:selection:text-[#18345F] transition-colors duration-300 ${
+        isDark ? 'bg-[#18345F] text-white' : 'bg-[#FAF7F1] text-[#18345F]'
       }`}
     >
       {/* Brand Splash Screen on initial launch */}
@@ -112,8 +119,8 @@ function MainAppContent() {
 
       {/* Toast Notification with Roshna Brand Identity */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#0A1428] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-[#D4AF37]/50 flex items-center gap-3 text-xs sm:text-sm animate-bounce">
-          <div className="w-6 h-6 rounded-full bg-[#D4AF37] text-[#0A1428] flex items-center justify-center shrink-0">
+        <div role="status" className="fixed bottom-6 right-6 z-50 bg-[#18345F] text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-[#EAA023]/50 flex items-center gap-3 text-xs sm:text-sm ">
+          <div className="w-6 h-6 rounded-full bg-[#EAA023] text-[#18345F] flex items-center justify-center shrink-0">
             <Check className="w-3.5 h-3.5 stroke-[3]" />
           </div>
           <span>{toastMessage}</span>
@@ -177,6 +184,13 @@ function MainAppContent() {
       <NewsletterAndFooter />
 
 
+      {!isCartOpen && !isSearchOpen && !quickViewProduct && !showSplash && (
+        <nav className="v3-mobile-nav" aria-label={isRtl ? 'پیمایش' : 'Mobile navigation'}>
+          {[{ Icon: Home, label: t.nav.home, action: () => handleNavigate('hero') }, { Icon: LayoutGrid, label: t.nav.collection, action: () => handleNavigate('collection') }, { Icon: Search, label: t.nav.search, action: () => setIsSearchOpen(true) }, { Icon: ShoppingBag, label: t.nav.bag, action: () => setIsCartOpen(true) }, { Icon: MessageCircle, label: t.nav.faq, action: () => handleNavigate('faq') }].map(({ Icon, label, action }) => (
+            <button key={label} type="button" onClick={action}><Icon size={20} aria-hidden="true"/><span>{label}</span></button>
+          ))}
+        </nav>
+      )}
       {/* Cart Drawer */}
       <CartDrawer
         isOpen={isCartOpen}

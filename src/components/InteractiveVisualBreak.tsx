@@ -14,30 +14,30 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
   const getPillarIcon = (index: number) => {
     switch (index) {
       case 0:
-        return <Shield className="w-3.5 h-3.5 text-[#D4AF37]" />;
+        return <Shield className="w-3.5 h-3.5 text-[#EAA023]" />;
       case 1:
-        return <Sparkles className="w-3.5 h-3.5 text-[#D4AF37]" />;
+        return <Sparkles className="w-3.5 h-3.5 text-[#EAA023]" />;
       case 2:
-        return <Sliders className="w-3.5 h-3.5 text-[#D4AF37]" />;
+        return <Sliders className="w-3.5 h-3.5 text-[#EAA023]" />;
       case 3:
       default:
-        return <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />;
+        return <ShieldCheck className="w-3.5 h-3.5 text-[#EAA023]" />;
     }
   };
 
   return (
     <>
       {/* 1. ADVANCED TECHNOLOGY ROW: Exact match to Reference Flyer (#EBF3FA Ice Blue Background) */}
-      <section className="py-12 sm:py-16 bg-[#EBF3FA] dark:bg-[#0E1838] border-b border-[#D8E6F3] dark:border-[#1E293B] transition-colors duration-300 select-none">
+      <section className="py-12 sm:py-16 bg-[#F1EBE1] dark:bg-[#203B64] border-b border-[#E5DED2] dark:border-[#1E293B] transition-colors duration-300 ">
         <div className="max-w-7xl mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Text Block */}
             <div className="lg:col-span-4">
-              <span className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-bold block mb-2">
+              <span className="text-xs uppercase tracking-[0.2em] text-[#EAA023] font-bold block mb-2">
                 {isRtl ? 'تکنالوژی پیشرفته' : 'ADVANCED TECHNOLOGY'}
               </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black uppercase text-[#0A1428] dark:text-white leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold uppercase text-[#18345F] dark:text-white leading-tight">
                 {isRtl ? 'کیفیت در تمام جزئیات' : 'QUALITY IN EVERY DETAIL'}
               </h2>
               <p className="mt-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
@@ -55,7 +55,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
                 <div className="w-14 h-14 rounded-full border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-3 shadow-xs">
                   <ShieldCheck className="w-6 h-6 stroke-[1.8]" />
                 </div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#0A1428] dark:text-white">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#18345F] dark:text-white">
                   {isRtl ? 'مواد کاملاً مصئون' : 'SAFE MATERIAL'}
                 </h4>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 max-w-[140px] leading-tight font-normal">
@@ -68,7 +68,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
                 <div className="w-14 h-14 rounded-full border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-3 shadow-xs">
                   <Sparkles className="w-6 h-6 stroke-[1.8]" />
                 </div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#0A1428] dark:text-white">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#18345F] dark:text-white">
                   {isRtl ? 'آنتی باکتریال' : 'ANTI BACTERIAL'}
                 </h4>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 max-w-[140px] leading-tight font-normal">
@@ -81,7 +81,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
                 <div className="w-14 h-14 rounded-full border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-3 shadow-xs">
                   <Thermometer className="w-6 h-6 stroke-[1.8]" />
                 </div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#0A1428] dark:text-white">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#18345F] dark:text-white">
                   {isRtl ? 'مقاوم به حرارت' : 'HEAT RESISTANT'}
                 </h4>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 max-w-[140px] leading-tight font-normal">
@@ -94,7 +94,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
                 <div className="w-14 h-14 rounded-full border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 mb-3 shadow-xs">
                   <Gem className="w-6 h-6 stroke-[1.8]" />
                 </div>
-                <h4 className="text-xs font-black uppercase tracking-wider text-[#0A1428] dark:text-white">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#18345F] dark:text-white">
                   {isRtl ? 'پوشش لوکس' : 'PREMIUM FINISH'}
                 </h4>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 max-w-[140px] leading-tight font-normal">
@@ -111,15 +111,15 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
       {/* 2. CORE DESIGN ELEMENTS: Clean White / Slate Background */}
       <section
         id="craft"
-        className="py-12 sm:py-16 bg-[#F8FAFC] dark:bg-[#0A1428] relative overflow-hidden border-b border-[#E2E8F0] dark:border-[#1E293B] transition-colors duration-300 select-none"
+        className="py-12 sm:py-16 bg-[#FAF7F1] dark:bg-[#18345F] relative overflow-hidden border-b border-[#E5DED2] dark:border-[#1E293B] transition-colors duration-300 "
       >
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
           {/* Section Header */}
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-            <span className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-bold block mb-2">
+            <span className="text-xs uppercase tracking-[0.2em] text-[#EAA023] font-bold block mb-2">
               {isRtl ? 'ستون‌های انجنیری' : 'CORE DESIGN ELEMENTS'}
             </span>
-            <h3 className="text-2xl sm:text-4xl font-black uppercase text-[#0A1428] dark:text-white tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-semibold uppercase text-[#18345F] dark:text-white tracking-tight">
               {isRtl ? 'دیزاین متوازن و مهندسی مصئون' : 'BALANCED FORM & SAFE ENGINEERING'}
             </h3>
             <p className="mt-2.5 font-sans text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-normal max-w-xl mx-auto leading-relaxed">
@@ -127,7 +127,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
             </p>
           </div>
 
-        <div className="grid grid-cols-1 min-[520px]:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+        <div className="v3-engineering grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10">
           {QUADRANT_ITEMS.map((item, index) => {
             const localized = t.anatomy.quadrants?.find((q) => q.id === item.id);
             const title = localized?.title || item.title;
@@ -138,14 +138,14 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
             return (
               <div
                 key={item.id}
-                className="group relative flex flex-col justify-between bg-white dark:bg-[#0E1838] rounded-2xl sm:rounded-[22px] p-5 sm:p-6 border border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#D4AF37] dark:hover:border-[#D4AF37] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#0A1128]/5 dark:hover:shadow-black/30 hover:-translate-y-1 overflow-hidden"
+                className="v3-engineering-item group relative flex flex-col justify-between bg-white dark:bg-[#203B64] rounded-2xl sm:rounded-[22px] p-5 sm:p-6 border border-[#E5DED2] dark:border-[#1E293B] hover:border-[#EAA023] dark:hover:border-[#EAA023] transition-all duration-300 shadow-sm hover:shadow-xl hover:shadow-[#142B4E]/5 dark:hover:shadow-black/30 hover:-translate-y-1 overflow-hidden"
               >
                 {/* Ambient Gold Glow On Hover */}
-                <div className="absolute -top-16 -right-16 w-32 h-32 bg-[#D4AF37]/10 rounded-full blur-2xl group-hover:bg-[#D4AF37]/20 transition-all duration-500 pointer-events-none" />
+                <div className="absolute -top-16 -right-16 w-32 h-32 bg-[#EAA023]/10 rounded-full blur-2xl group-hover:bg-[#EAA023]/20 transition-all duration-500 pointer-events-none" />
 
                 <div>
                   {/* Card Visual Media Window */}
-                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden mb-4 sm:mb-5 bg-[#F8FAFC] dark:bg-[#050814] border border-[#E2E8F0]/70 dark:border-[#1E293B]/70">
+                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden mb-4 sm:mb-5 bg-[#FAF7F1] dark:bg-[#050814] border border-[#E5DED2]/70 dark:border-[#1E293B]/70">
                     <img
                       src={item.image}
                       alt={title}
@@ -156,7 +156,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
 
                     {/* Pillar Tag Overlay */}
                     <div className="absolute top-2.5 left-2.5 rtl:left-auto rtl:right-2.5 z-10">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-sans-body font-bold tracking-wider uppercase bg-[#0A1128]/90 backdrop-blur-md text-[#D4AF37] border border-[#D4AF37]/40 shadow-xs">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-sans-body font-bold tracking-wider uppercase bg-[#142B4E]/90 backdrop-blur-md text-[#EAA023] border border-[#EAA023]/40 shadow-xs">
                         {getPillarIcon(index)}
                         <span>{tag}</span>
                       </span>
@@ -171,7 +171,7 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-base sm:text-lg font-bold text-[#0A1128] dark:text-white group-hover:text-[#D4AF37] transition-colors mb-2 leading-snug uppercase tracking-wide">
+                  <h3 className="text-base sm:text-lg font-bold text-[#142B4E] dark:text-white group-hover:text-[#EAA023] transition-colors mb-2 leading-snug uppercase tracking-wide">
                     {title}
                   </h3>
 
@@ -181,12 +181,12 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
                 </div>
 
                 {/* Card Footer: Technical Spec / Material */}
-                <div className="mt-5 pt-3.5 border-t border-[#E2E8F0]/70 dark:border-[#1E293B]/70 flex items-center justify-between text-[11px] font-sans-body">
-                  <span className="font-semibold tracking-wide uppercase text-[10px] text-[#D4AF37] truncate max-w-[70%]">
+                <div className="mt-5 pt-3.5 border-t border-[#E5DED2]/70 dark:border-[#1E293B]/70 flex items-center justify-between text-[11px] font-sans-body">
+                  <span className="font-semibold tracking-wide uppercase text-[10px] text-[#EAA023] truncate max-w-[70%]">
                     {material}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-slate-500 dark:text-slate-400 shrink-0">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#D4AF37]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#EAA023]" />
                     <span>{t.anatomy.ratingText}</span>
                   </span>
                 </div>
@@ -196,8 +196,8 @@ export const InteractiveVisualBreak: React.FC<InteractiveVisualBreakProps> = () 
         </div>
 
         {/* Bottom Assurance Banner */}
-        <div className="mt-8 sm:mt-10 max-w-2xl mx-auto flex items-center justify-center gap-2.5 text-xs text-[#0A1128]/80 dark:text-slate-200 bg-white dark:bg-[#0E1838] py-3 px-5 rounded-full border border-[#E2E8F0] dark:border-[#1E293B] shadow-xs text-center">
-          <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" />
+        <div className="mt-8 sm:mt-10 max-w-2xl mx-auto flex items-center justify-center gap-2.5 text-xs text-[#142B4E]/80 dark:text-slate-200 bg-white dark:bg-[#203B64] py-3 px-5 rounded-full border border-[#E5DED2] dark:border-[#1E293B] shadow-xs text-center">
+          <ShieldCheck className="w-4 h-4 text-[#EAA023] shrink-0" />
           <span className="leading-snug text-xs sm:text-sm font-sans-body font-light">
             {t.anatomy.guaranteeText}
           </span>

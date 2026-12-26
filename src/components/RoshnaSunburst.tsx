@@ -60,10 +60,10 @@ export const RoshnaSunburst: React.FC<RoshnaSunburstProps> = ({
   });
 
   return (
-    <div className={`relative inline-flex items-center justify-center select-none ${className}`}>
+    <div className={`relative inline-flex items-center justify-center  ${className}`}>
       {/* Ambient Gold Aura Backdrop */}
       {glow && (
-        <div className="absolute -inset-8 sm:-inset-10 rounded-full bg-radial from-[#D4AF37]/35 via-[#D4AF37]/10 to-transparent blur-2xl animate-pulse pointer-events-none" />
+        <div className="absolute -inset-8 sm:-inset-10 rounded-full bg-radial from-[#EAA023]/35 via-[#EAA023]/10 to-transparent blur-2xl animate-pulse pointer-events-none" />
       )}
 
       {/* Radiant Sunburst SVG */}

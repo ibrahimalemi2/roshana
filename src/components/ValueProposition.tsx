@@ -25,18 +25,18 @@ export const ValueProposition: React.FC = () => {
   };
 
   return (
-    <section id="craft" className="py-6 sm:py-8 lg:py-10 bg-[#F8FAFC] dark:bg-[#0A1128] border-b border-[#E2E8F0] dark:border-[#1E293B] relative transition-colors duration-300 select-none">
+    <section id="safety" className="py-6 sm:py-8 lg:py-10 bg-[#FAF7F1] dark:bg-[#142B4E] border-b border-[#E5DED2] dark:border-[#1E293B] relative transition-colors duration-300 ">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         
         {/* Section Header */}
         <div className="max-w-2xl mb-6 sm:mb-8">
-          <div className="flex items-center gap-2 text-[#D4AF37] text-xs uppercase tracking-[0.2em] font-bold mb-2">
+          <div className="flex items-center gap-2 text-[#EAA023] text-xs uppercase tracking-[0.2em] font-bold mb-2">
             <span>{t.principles.badge}</span>
-            <span className="w-8 h-[2px] bg-[#D4AF37]" />
+            <span className="w-8 h-[2px] bg-[#EAA023]" />
           </div>
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase text-[#0A1428] dark:text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-semibold uppercase text-[#18345F] dark:text-white tracking-tight">
             <span>{t.principles.titlePart1} </span>
-            <span className="text-[#D4AF37]">{t.principles.titlePart2}</span>
+            <span className="text-[#EAA023]">{t.principles.titlePart2}</span>
           </h2>
           <p className="mt-2.5 font-sans text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
             {t.principles.subtitle}
@@ -44,32 +44,32 @@ export const ValueProposition: React.FC = () => {
         </div>
 
         {/* Value Proposition Split-Block Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="v3-safety grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {t.principles.pillars.map((pillar) => {
             const isSelected = activePillar.id === pillar.id;
 
             return (
               <div
                 key={pillar.id}
-                onClick={() => setActivePillarId(pillar.id)}
+                onClick={() => setActivePillarId(pillar.id)} role="button" tabIndex={0} aria-pressed={isSelected} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setActivePillarId(pillar.id); } }}
                 className={`group cursor-pointer rounded-[22px] p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between border relative overflow-hidden ${
                   isSelected
-                    ? 'bg-[#0A1128] text-white border-[#D4AF37] shadow-xl shadow-[#0A1128]/25'
-                    : 'bg-white dark:bg-[#0E1838] text-[#0A1128] dark:text-white border-[#E2E8F0] dark:border-[#1E293B] hover:border-[#D4AF37] dark:hover:border-[#D4AF37] shadow-xs'
+                    ? 'bg-[#142B4E] text-white border-[#EAA023] shadow-xl shadow-[#142B4E]/25'
+                    : 'bg-white dark:bg-[#203B64] text-[#142B4E] dark:text-white border-[#E5DED2] dark:border-[#1E293B] hover:border-[#EAA023] dark:hover:border-[#EAA023] shadow-xs'
                 }`}
               >
                 {/* Top Number & Vector Icon */}
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="font-black text-2xl tracking-tight text-[#D4AF37]">
+                    <span className="font-semibold text-2xl tracking-tight text-[#EAA023]">
                       {pillar.number}
                     </span>
 
                     <div
                       className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-colors ${
                         isSelected
-                          ? 'bg-[#050814] text-[#D4AF37] border border-[#D4AF37]/40'
-                          : 'bg-[#F8FAFC] dark:bg-[#0A1128] text-[#0A1128] dark:text-white group-hover:text-[#D4AF37]'
+                          ? 'bg-[#050814] text-[#EAA023] border border-[#EAA023]/40'
+                          : 'bg-[#FAF7F1] dark:bg-[#142B4E] text-[#142B4E] dark:text-white group-hover:text-[#EAA023]'
                       }`}
                     >
                       {renderIcon(pillar.iconName)}
@@ -77,7 +77,7 @@ export const ValueProposition: React.FC = () => {
                   </div>
 
                   {/* Title & Short Desc */}
-                  <h3 className="text-base sm:text-lg font-bold text-[#0A1428] dark:text-white group-hover:text-[#D4AF37] dark:group-hover:text-[#D4AF37] transition-colors mb-2 leading-snug uppercase tracking-wide">
+                  <h3 className={`text-base sm:text-lg font-bold ${isSelected ? "text-white" : "text-[#18345F] dark:text-white"} transition-colors mb-2 leading-snug uppercase tracking-wide`}>
                     {pillar.title}
                   </h3>
 
@@ -94,8 +94,8 @@ export const ValueProposition: React.FC = () => {
                 <div
                   className={`pt-3 border-t text-[11px] font-sans flex items-center justify-between ${
                     isSelected
-                      ? 'border-[#D4AF37]/30 text-[#D4AF37]'
-                      : 'border-[#E2E8F0] dark:border-[#1E293B] text-[#D4AF37]'
+                      ? 'border-[#EAA023]/30 text-[#EAA023]'
+                      : 'border-[#E5DED2] dark:border-[#1E293B] text-[#EAA023]'
                   }`}
                 >
                   <span className="font-semibold">{pillar.highlight}</span>
@@ -111,14 +111,14 @@ export const ValueProposition: React.FC = () => {
         </div>
 
         {/* Deep Dive Spotlight for the active pillar */}
-        <div className="mt-6 sm:mt-7 bg-white dark:bg-[#0E1838] rounded-[22px] p-5 sm:p-7 border border-[#E2E8F0] dark:border-[#1E293B] shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-colors">
+        <div className="mt-6 sm:mt-7 bg-white dark:bg-[#203B64] rounded-[22px] p-5 sm:p-7 border border-[#E5DED2] dark:border-[#1E293B] shadow-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 transition-colors">
           <div className="space-y-1.5 max-w-2xl">
-            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-bold">
+            <div className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#EAA023] font-bold">
               <span>{t.principles.detailedCommitment}</span>
               <span>·</span>
               <span>{t.principles.pillarLabel} {activePillar.number}</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-[#0A1428] dark:text-white">
+            <h3 className="text-xl sm:text-2xl font-semibold uppercase tracking-tight text-[#18345F] dark:text-white">
               {activePillar.title}
             </h3>
             <p className="text-xs sm:text-sm font-sans text-slate-600 dark:text-slate-300 font-normal leading-relaxed">
@@ -127,12 +127,12 @@ export const ValueProposition: React.FC = () => {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto shrink-0">
-            <div className="px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0A1128] border border-[#E2E8F0] dark:border-[#1E293B] flex items-center gap-2 text-xs text-[#0A1128] dark:text-white font-semibold">
-              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+            <div className="px-3.5 py-2.5 rounded-xl bg-[#FAF7F1] dark:bg-[#142B4E] border border-[#E5DED2] dark:border-[#1E293B] flex items-center gap-2 text-xs text-[#142B4E] dark:text-white font-semibold">
+              <CheckCircle2 className="w-4 h-4 text-[#EAA023] shrink-0" />
               <span>{t.principles.labCertified}</span>
             </div>
-            <div className="px-3.5 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-[#0A1128] border border-[#E2E8F0] dark:border-[#1E293B] flex items-center gap-2 text-xs text-[#0A1128] dark:text-white font-semibold">
-              <CheckCircle2 className="w-4 h-4 text-[#D4AF37] shrink-0" />
+            <div className="px-3.5 py-2.5 rounded-xl bg-[#FAF7F1] dark:bg-[#142B4E] border border-[#E5DED2] dark:border-[#1E293B] flex items-center gap-2 text-xs text-[#142B4E] dark:text-white font-semibold">
+              <CheckCircle2 className="w-4 h-4 text-[#EAA023] shrink-0" />
               <span>{t.principles.directProvenance}</span>
             </div>
           </div>

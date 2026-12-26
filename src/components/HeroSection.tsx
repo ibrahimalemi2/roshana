@@ -58,28 +58,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   return (
     <section
       id="hero"
-      className="relative bg-[#0A1428] text-white overflow-hidden border-b border-[#1A2B5E] transition-colors duration-300 select-none"
+      className="roshna-hero relative bg-[#18345F] text-white overflow-hidden border-b border-[#35558A] transition-colors duration-300 "
     >
       {/* Background Volumetric Lighting & Atmospheric Glow */}
-      <div className="absolute -top-32 -left-32 w-[600px] h-[600px] rounded-full bg-[#D4AF37]/15 blur-[140px] pointer-events-none" />
-      <div className="absolute top-1/4 right-0 lg:right-10 w-[650px] h-[650px] rounded-full bg-blue-600/[0.25] blur-[160px] pointer-events-none" />
-      <div className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[800px] h-[320px] rounded-full bg-cyan-500/[0.12] blur-[120px] pointer-events-none" />
 
       {/* Main Grid Content */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-10 pb-12 sm:pt-14 sm:pb-16 lg:pt-16 lg:pb-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-10 sm:pt-16 sm:pb-12 lg:pt-24 lg:pb-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
           {/* LEFT COLUMN: Editorial High-Contrast Typography Matching Reference Image */}
-          <div className="lg:col-span-6 flex flex-col justify-center relative z-10">
+          <div className="hero-copy lg:col-span-6 flex flex-col justify-center relative z-10">
             {/* Eyebrow in Signature Warm Gold */}
-            <p className="text-[#D4AF37] tracking-[0.25em] text-xs sm:text-sm uppercase font-bold mb-3">
+            <p className="text-[#EAA023] tracking-[0.25em] text-xs sm:text-sm uppercase font-bold mb-3">
               {isRtl ? 'خدمات و تجهیزات برقی روشنا ولت' : 'ROSHNA VOLT ELECTRICAL SOLUTIONS'}
             </p>
 
             {/* Primary Bold Uppercase Headline (Powering Quality / Inspiring Tomorrow) */}
-            <h1 className="text-3xl sm:text-5xl lg:text-[54px] xl:text-[64px] font-black uppercase tracking-tight leading-[1.08] text-white mb-5 sm:mb-6">
+            <h1 className="font-serif-heading text-4xl sm:text-5xl lg:text-[60px] xl:text-[72px] font-medium tracking-tight leading-[1.12] text-white mb-5 sm:mb-6">
               <span className="block">{isRtl ? 'کیفیت امروز' : 'POWERING QUALITY'}</span>
-              <span className="block text-[#D4AF37]">{isRtl ? 'روشنایی فردا' : 'INSPIRING TOMORROW'}</span>
+              <span className="block text-[#EAA023]">{isRtl ? 'روشنایی فردا' : 'INSPIRING TOMORROW'}</span>
             </h1>
 
             {/* Subtitle / Product Philosophy */}
@@ -93,19 +90,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex flex-wrap items-center gap-4">
               <button
                 onClick={onExploreClick}
-                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-lg btn-gold text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg shadow-[#D4AF37]/30 hover:shadow-xl hover:shadow-[#D4AF37]/40 transition-all duration-300 cursor-pointer"
+                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-lg btn-gold text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg shadow-[#EAA023]/30 hover:shadow-xl hover:shadow-[#EAA023]/40 transition-all duration-300 cursor-pointer"
               >
                 <span>{isRtl ? 'دیدن محصولات' : 'EXPLORE PRODUCTS'}</span>
-                <ArrowRight className={`w-4 h-4 text-[#0A1428] transform transition-transform duration-300 ${isRtl ? 'rotate-180 group-hover:-translate-x-1.5' : 'group-hover:translate-x-1.5'
+                <ArrowRight className={`w-4 h-4 text-[#18345F] transform transition-transform duration-300 ${isRtl ? 'rotate-180 group-hover:-translate-x-1.5' : 'group-hover:translate-x-1.5'
                   }`} />
               </button>
 
               <button
                 onClick={() => {
-                  const el = document.getElementById('craft');
+                  const el = document.getElementById('safety');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center px-7 py-3.5 rounded-lg border border-white/40 hover:border-[#D4AF37] hover:text-[#D4AF37] text-white text-xs sm:text-sm uppercase tracking-wider font-bold transition-all duration-300 bg-white/5 backdrop-blur-sm cursor-pointer"
+                className="inline-flex items-center px-7 py-3.5 rounded-lg border border-white/40 hover:border-[#EAA023] hover:text-[#EAA023] text-white text-xs sm:text-sm uppercase tracking-wider font-bold transition-all duration-300 bg-white/5 backdrop-blur-sm cursor-pointer"
               >
                 <span>{isRtl ? 'در باره روشنا ولت' : 'ABOUT ROSHNA VOLT'}</span>
               </button>
@@ -116,39 +113,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="lg:col-span-6 flex flex-col items-center lg:items-end justify-center relative">
 
             <div
-              className="relative w-full max-w-[440px] sm:max-w-[490px] lg:max-w-[530px] cursor-pointer group"
+              className="hero-image relative w-full max-w-[440px] sm:max-w-[490px] lg:max-w-none cursor-pointer group"
               onClick={() => onQuickView(matchingProduct)}
+              role="button" tabIndex={0}
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onQuickView(matchingProduct); } }}
               title="Click for Technical Specifications"
             >
               {/* Electric Cyan & Warm Gold Aura Behind Switch */}
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#D4AF37]/25 via-blue-600/20 to-[#D4AF37]/15 blur-2xl transform group-hover:scale-105 transition-transform duration-700 pointer-events-none" />
+              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#EAA023]/25 via-blue-600/20 to-[#EAA023]/15 blur-2xl transform group-hover:scale-105 transition-transform duration-700 pointer-events-none" />
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 rounded-full bg-cyan-400/15 blur-3xl pointer-events-none animate-pulse" />
 
               {/* Architectural Frame with Chamfered Precision Border */}
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden border border-[#D4AF37]/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-[#070D1E]">
+              <div className="relative rounded-lg overflow-hidden border border-[#EAA023]/40 shadow-[0_25px_60px_rgba(0,0,0,0.85)] bg-[#070D1E]">
                 <img
                   src={heroAsset.image}
                   alt={heroAsset.title}
-                  className="w-full h-[360px] sm:h-[420px] lg:h-[460px] object-cover transform transition-transform duration-700 ease-out group-hover:scale-105 select-none"
-                  loading="eager"
+                  className="w-full h-[300px] sm:h-[420px] lg:h-[560px] object-cover transform transition-transform duration-700 ease-out group-hover:scale-105 "
+                  loading="eager" fetchPriority="high" decoding="async"
                 />
 
                 {/* Floating Architectural Spec Badges */}
-                <div className="absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 flex items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase bg-[#0A1428]/90 backdrop-blur-md text-[#D4AF37] border border-[#D4AF37]/40 shadow-sm">
-                    <Sparkles className="w-3 h-3 text-[#D4AF37]" />
+                <div className="v4-hero-tag absolute top-3.5 left-3.5 sm:top-4 sm:left-4 z-10 flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-bold tracking-wider uppercase bg-[#18345F]/90 backdrop-blur-md text-[#EAA023] border border-[#EAA023]/40 shadow-sm">
+                    <Sparkles className="w-3 h-3 text-[#EAA023]" />
                     <span>{heroAsset.tag}</span>
                   </span>
                 </div>
 
-                <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-3 py-1 rounded-full bg-[#0A1428]/90 border border-[#D4AF37]/60 text-[10px] text-[#D4AF37] tracking-wider uppercase font-bold backdrop-blur-md shadow-md">
+                <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-3 py-1 rounded-full bg-[#18345F]/90 border border-[#EAA023]/60 text-[10px] text-[#EAA023] tracking-wider uppercase font-bold backdrop-blur-md shadow-md">
                   {t.hero.quickViewHint}
                 </div>
 
                 {/* Bottom Architectural Caption Overlay */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0A1428] via-[#0A1428]/80 to-transparent pt-12 pb-4 px-4 sm:px-5 flex items-end justify-between text-white">
+                <div className="v4-hero-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#18345F] via-[#18345F]/80 to-transparent pt-12 pb-4 px-4 sm:px-5 flex items-end justify-between text-white">
                   <div>
-                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#D4AF37] font-semibold">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-[#EAA023] font-semibold">
                       ARCHITECTURAL HARDWARE
                     </p>
                     <p className="text-xs sm:text-sm font-bold text-white tracking-wide">
@@ -174,15 +173,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
 
             {/* Quick Architectural 3-Product Switcher Pill */}
-            <div className="mt-4 inline-flex items-center bg-[#0D1832] p-1 sm:p-1.5 rounded-full border border-[#D4AF37]/35 shadow-lg max-w-full overflow-x-auto">
+            <div className="v4-hero-switcher mt-4 inline-flex items-center bg-[#0D1832] p-1 sm:p-1.5 rounded-full border border-[#EAA023]/35 shadow-lg max-w-full overflow-x-auto">
               <button
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedAsset('single');
                 }}
+                aria-pressed={selectedAsset === 'single'}
                 className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider font-semibold transition-all cursor-pointer whitespace-nowrap ${selectedAsset === 'single'
-                    ? 'bg-[#D4AF37] text-[#0A1428] font-bold shadow-xs'
+                    ? 'bg-[#EAA023] text-[#18345F] font-bold shadow-xs'
                     : 'text-slate-400 hover:text-white'
                   }`}
               >
@@ -195,8 +195,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   e.stopPropagation();
                   setSelectedAsset('dual');
                 }}
+                aria-pressed={selectedAsset === 'dual'}
                 className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider font-semibold transition-all cursor-pointer whitespace-nowrap ${selectedAsset === 'dual'
-                    ? 'bg-[#D4AF37] text-[#0A1428] font-bold shadow-xs'
+                    ? 'bg-[#EAA023] text-[#18345F] font-bold shadow-xs'
                     : 'text-slate-400 hover:text-white'
                   }`}
               >
@@ -209,8 +210,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   e.stopPropagation();
                   setSelectedAsset('socket');
                 }}
+                aria-pressed={selectedAsset === 'socket'}
                 className={`px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10px] sm:text-[11px] font-mono uppercase tracking-wider font-semibold transition-all cursor-pointer whitespace-nowrap ${selectedAsset === 'socket'
-                    ? 'bg-[#D4AF37] text-[#0A1428] font-bold shadow-xs'
+                    ? 'bg-[#EAA023] text-[#18345F] font-bold shadow-xs'
                     : 'text-slate-400 hover:text-white'
                   }`}
               >
@@ -241,8 +243,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* 2. FIRE RETARDANT */}
-          <div className="flex items-center gap-3.5 bg-white/[0.04] p-3.5 rounded-xl border border-white/10 hover:border-[#D4AF37]/50 transition-all">
-            <div className="w-11 h-11 rounded-full border-2 border-[#D4AF37] bg-[#D4AF37]/15 flex items-center justify-center shrink-0 text-[#D4AF37] shadow-sm shadow-[#D4AF37]/20">
+          <div className="flex items-center gap-3.5 bg-white/[0.04] p-3.5 rounded-xl border border-white/10 hover:border-[#EAA023]/50 transition-all">
+            <div className="w-11 h-11 rounded-full border-2 border-[#EAA023] bg-[#EAA023]/15 flex items-center justify-center shrink-0 text-[#EAA023] shadow-sm shadow-[#EAA023]/20">
               <Flame className="w-5 h-5" />
             </div>
             <div>
@@ -271,8 +273,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
 
           {/* 4. EASY INSTALLATION */}
-          <div className="flex items-center gap-3.5 bg-white/[0.04] p-3.5 rounded-xl border border-white/10 hover:border-[#D4AF37]/50 transition-all">
-            <div className="w-11 h-11 rounded-full border-2 border-[#D4AF37] bg-[#D4AF37]/15 flex items-center justify-center shrink-0 text-[#D4AF37] shadow-sm shadow-[#D4AF37]/20">
+          <div className="flex items-center gap-3.5 bg-white/[0.04] p-3.5 rounded-xl border border-white/10 hover:border-[#EAA023]/50 transition-all">
+            <div className="w-11 h-11 rounded-full border-2 border-[#EAA023] bg-[#EAA023]/15 flex items-center justify-center shrink-0 text-[#EAA023] shadow-sm shadow-[#EAA023]/20">
               <Wrench className="w-5 h-5" />
             </div>
             <div>

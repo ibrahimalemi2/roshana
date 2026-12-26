@@ -6,7 +6,7 @@ export const BrandSignOffBanner: React.FC = () => {
   const { isRtl } = useLanguage();
 
   return (
-    <section className="bg-white dark:bg-[#0A1428] border-t border-b border-[#E2E8F0] dark:border-[#1E293B] py-8 sm:py-10 transition-colors duration-300 select-none">
+    <section className="bg-white dark:bg-[#18345F] border-t border-b border-[#E5DED2] dark:border-[#1E293B] py-8 sm:py-10 transition-colors duration-300 ">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-8">
           
@@ -15,7 +15,7 @@ export const BrandSignOffBanner: React.FC = () => {
             <img
               src="/images/WhatsApp Image 2026-09-02 at 9.23.41 AM.jpeg"
               alt="Roshna Volt — Switch To Quality"
-              className="h-16 sm:h-20 w-auto object-contain select-none mix-blend-multiply dark:mix-blend-normal dark:bg-white dark:p-1.5 dark:rounded-xl"
+              className="h-16 sm:h-20 w-auto object-contain  mix-blend-multiply dark:mix-blend-normal dark:bg-white dark:p-1.5 dark:rounded-xl"
               loading="eager"
             />
           </div>
@@ -31,7 +31,7 @@ export const BrandSignOffBanner: React.FC = () => {
               <div className="w-10 h-10 rounded-full border border-blue-500/30 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2 shadow-xs">
                 <Zap className="w-4 h-4" />
               </div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A1428] dark:text-white">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#18345F] dark:text-white">
                 {isRtl ? 'کارکرد عالی' : 'OPTIMAL PERFORMANCE'}
               </h4>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5 max-w-[170px] leading-tight">
@@ -44,7 +44,7 @@ export const BrandSignOffBanner: React.FC = () => {
               <div className="w-10 h-10 rounded-full border border-blue-500/30 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2 shadow-xs">
                 <ShieldCheck className="w-4 h-4" />
               </div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A1428] dark:text-white">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#18345F] dark:text-white">
                 {isRtl ? 'وصلت مطمئن' : 'RELIABLE CONNECTION'}
               </h4>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5 max-w-[170px] leading-tight">
@@ -57,7 +57,7 @@ export const BrandSignOffBanner: React.FC = () => {
               <div className="w-10 h-10 rounded-full border border-blue-500/30 bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2 shadow-xs">
                 <Clock className="w-4 h-4" />
               </div>
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0A1428] dark:text-white">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[#18345F] dark:text-white">
                 {isRtl ? 'طول عمر بلند' : 'LONG LIFESPAN'}
               </h4>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 font-normal mt-0.5 max-w-[170px] leading-tight">
@@ -72,9 +72,9 @@ export const BrandSignOffBanner: React.FC = () => {
 
           {/* 3. Right: Signature Brand Slogan */}
           <div className="shrink-0 text-center lg:text-left rtl:lg:text-right border-t lg:border-t-0 pt-4 lg:pt-0">
-            <h3 className="text-sm sm:text-base font-black uppercase text-[#0A1428] dark:text-white tracking-tight leading-snug">
+            <h3 className="text-sm sm:text-base font-semibold uppercase text-[#18345F] dark:text-white tracking-tight leading-snug">
               <span>{isRtl ? 'سویچ به کیفیت،' : 'SWITCH TO QUALITY,'}</span><br />
-              <span className="text-[#0A1428] dark:text-[#D4AF37]">{isRtl ? 'به روشنا ولت وصل شوید.' : 'SWITCH TO ROSHNA VOLT.'}</span>
+              <span className="text-[#18345F] dark:text-[#EAA023]">{isRtl ? 'به روشنا ولت وصل شوید.' : 'SWITCH TO ROSHNA VOLT.'}</span>
             </h3>
           </div>
 
