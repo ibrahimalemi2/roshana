@@ -330,7 +330,7 @@ main section p { line-height: 1.65; }
 main section p[class*="text-xs"] { font-size: .875rem; }
 main section p[class*="text-[10px]"], main section p[class*="text-[11px]"] { font-size: .75rem; }
 html[dir="rtl"] main section :is(h1,h2,h3,p,button) { letter-spacing: normal; }
-.hero-copy h1 { text-wrap: initial; letter-spacing: -.035em; font-size: clamp(2.3rem,5vw,4.65rem); }
+.hero-copy h1 { text-wrap: initial; letter-spacing: -.035em; font-size: clamp(2.25rem,4.5vw,4rem); }
 .hero-copy > p:not(:first-child) { font-size: clamp(1rem,1.4vw,1.125rem); }
 .v4-hero-tag { inset-inline-start: 16px; inset-inline-end: auto; }
 .v4-hero-tag > span { border: 0; border-radius: 4px; box-shadow: none; }
@@ -376,11 +376,20 @@ footer a:focus-visible { outline-offset: 4px; }
 }
 @media (max-width: 767px) {
   html { scroll-padding-top: 96px; }
-  .hero-copy h1 { font-size: clamp(2rem,8.6vw,3.4rem); }
+  .hero-copy h1 { font-size: clamp(1.8rem,9.5vw,3.4rem); }
   .hero-copy button { min-height: 48px; }
-  .v4-hero-switcher button { flex: 1 1 auto; }
+  .v4-hero-switcher button { flex: 1 1 0; }
   .v3-gallery > div > div:first-child { aspect-ratio: 4/3; }
   .product-tile .v4-product-price button { flex: 1 1 auto; justify-content: center; }
   .v3-mobile-nav button { font-size: 11px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto !important; } }
+
+html[dir="rtl"] .hero-copy h1 { line-height: 1.3; }
+@media (max-width: 639px) {
+  .hero-copy > p:not(:first-child) { font-size: 0.9375rem; line-height: 1.5; }
+  .hero-copy button { font-size: 0.6875rem; letter-spacing: .04em; }
+  .hero-image .v4-hero-caption { padding: 10px 12px; }
+  .hero-image .v4-hero-caption > div:last-child { display: none; }
+  .v4-hero-switcher { margin-top: 8px; }
+}

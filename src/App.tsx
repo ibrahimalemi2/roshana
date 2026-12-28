@@ -186,7 +186,7 @@ function MainAppContent() {
 
       {!isCartOpen && !isSearchOpen && !quickViewProduct && !showSplash && (
         <nav className="v3-mobile-nav" aria-label={isRtl ? 'پیمایش' : 'Mobile navigation'}>
-          {[{ Icon: Home, label: t.nav.home, action: () => handleNavigate('hero') }, { Icon: LayoutGrid, label: t.nav.collection, action: () => handleNavigate('collection') }, { Icon: Search, label: t.nav.search, action: () => setIsSearchOpen(true) }, { Icon: ShoppingBag, label: t.nav.bag, action: () => setIsCartOpen(true) }, { Icon: MessageCircle, label: t.nav.faq, action: () => handleNavigate('faq') }].map(({ Icon, label, action }) => (
+          {[{ Icon: Home, label: t.nav.home, action: () => handleNavigate('hero') }, { Icon: LayoutGrid, label: t.nav.collection, action: () => handleNavigate('collection') }, { Icon: Search, label: isRtl ? 'جستجو' : 'Search', action: () => setIsSearchOpen(true) }, { Icon: ShoppingBag, label: isRtl ? 'سبد' : 'Bag', action: () => setIsCartOpen(true) }, { Icon: MessageCircle, label: t.nav.faq, action: () => handleNavigate('faq') }].map(({ Icon, label, action }) => (
             <button key={label} type="button" onClick={action}><Icon size={20} aria-hidden="true"/><span>{label}</span></button>
           ))}
         </nav>

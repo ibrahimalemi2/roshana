@@ -63,34 +63,34 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Background Volumetric Lighting & Atmospheric Glow */}
 
       {/* Main Grid Content */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-12 pb-10 sm:pt-16 sm:pb-12 lg:pt-24 lg:pb-16 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-6 pb-10 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-16 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-14 items-center">
 
           {/* LEFT COLUMN: Editorial High-Contrast Typography Matching Reference Image */}
           <div className="hero-copy lg:col-span-6 flex flex-col justify-center relative z-10">
             {/* Eyebrow in Signature Warm Gold */}
             <p className="text-[#EAA023] tracking-[0.25em] text-xs sm:text-sm uppercase font-bold mb-3">
-              {isRtl ? 'خدمات و تجهیزات برقی روشنا ولت' : 'ROSHNA VOLT ELECTRICAL SOLUTIONS'}
+              {isRtl ? 'روشنا ولت' : 'ROSHNA VOLT'}
             </p>
 
             {/* Primary Bold Uppercase Headline (Powering Quality / Inspiring Tomorrow) */}
-            <h1 className="font-serif-heading text-4xl sm:text-5xl lg:text-[60px] xl:text-[72px] font-medium tracking-tight leading-[1.12] text-white mb-5 sm:mb-6">
-              <span className="block">{isRtl ? 'کیفیت امروز' : 'POWERING QUALITY'}</span>
-              <span className="block text-[#EAA023]">{isRtl ? 'روشنایی فردا' : 'INSPIRING TOMORROW'}</span>
+            <h1 className="font-serif-heading text-4xl sm:text-5xl lg:text-[60px] xl:text-[72px] font-medium tracking-tight leading-[1.12] text-white mb-3 sm:mb-6">
+              <span className="block">{isRtl ? 'کیفیت امروز' : 'Powering Quality'}</span>
+              <span className="block text-[#EAA023]">{isRtl ? 'روشنایی فردا' : 'Inspiring Tomorrow'}</span>
             </h1>
 
             {/* Subtitle / Product Philosophy */}
-            <p className="font-sans text-sm sm:text-base lg:text-[17px] text-slate-200 font-normal leading-relaxed max-w-lg mb-8 lg:mb-10">
+            <p className="font-sans text-sm sm:text-base lg:text-[17px] text-slate-200 font-normal leading-relaxed max-w-lg mb-4 lg:mb-10">
               {isRtl
-                ? 'سویچ‌ها و ساکت‌های با کیفیت عالی، دیزاین شده برای مصئونیت، اطمینان و زندگی عصری. تولید شده با تکنالوژی پیشرفته برای هر محیط.'
-                : 'Premium quality switches & sockets designed for safety, reliability and modern living. Built with advanced technology for every space.'}
+                ? 'سویچ‌ها و ساکت‌های باریک با طراحی ساده برای خانه و محل کار شما.'
+                : 'Slim, matte switches and sockets for homes and workspaces.'}
             </p>
 
             {/* Action Buttons: Primary Gold Button & Secondary Navy Border Button */}
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-4">
               <button
                 onClick={onExploreClick}
-                className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-lg btn-gold text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg shadow-[#EAA023]/30 hover:shadow-xl hover:shadow-[#EAA023]/40 transition-all duration-300 cursor-pointer"
+                className="group inline-flex items-center gap-2 px-3 sm:px-7 py-3.5 rounded-lg btn-gold text-xs sm:text-sm uppercase tracking-wider font-bold shadow-lg shadow-[#EAA023]/30 hover:shadow-xl hover:shadow-[#EAA023]/40 transition-all duration-300 cursor-pointer"
               >
                 <span>{isRtl ? 'دیدن محصولات' : 'EXPLORE PRODUCTS'}</span>
                 <ArrowRight className={`w-4 h-4 text-[#18345F] transform transition-transform duration-300 ${isRtl ? 'rotate-180 group-hover:-translate-x-1.5' : 'group-hover:translate-x-1.5'
@@ -102,9 +102,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   const el = document.getElementById('safety');
                   if (el) el.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="inline-flex items-center px-7 py-3.5 rounded-lg border border-white/40 hover:border-[#EAA023] hover:text-[#EAA023] text-white text-xs sm:text-sm uppercase tracking-wider font-bold transition-all duration-300 bg-white/5 backdrop-blur-sm cursor-pointer"
+                className="inline-flex items-center px-3 sm:px-7 py-3.5 rounded-lg border border-white/40 hover:border-[#EAA023] hover:text-[#EAA023] text-white text-xs sm:text-sm uppercase tracking-wider font-bold transition-all duration-300 bg-white/5 backdrop-blur-sm cursor-pointer"
               >
-                <span>{isRtl ? 'در باره روشنا ولت' : 'ABOUT ROSHNA VOLT'}</span>
+                <span>{isRtl ? 'درباره ما' : 'ABOUT US'}</span>
               </button>
             </div>
           </div>
@@ -117,7 +117,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onClick={() => onQuickView(matchingProduct)}
               role="button" tabIndex={0}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onQuickView(matchingProduct); } }}
-              title="Click for Technical Specifications"
+              aria-label={`${t.hero.quickViewHint} — ${heroAsset.title}`}
             >
               {/* Electric Cyan & Warm Gold Aura Behind Switch */}
               <div className="absolute -inset-4 rounded-3xl bg-gradient-to-tr from-[#EAA023]/25 via-blue-600/20 to-[#EAA023]/15 blur-2xl transform group-hover:scale-105 transition-transform duration-700 pointer-events-none" />
@@ -128,7 +128,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <img
                   src={heroAsset.image}
                   alt={heroAsset.title}
-                  className="w-full h-[300px] sm:h-[420px] lg:h-[560px] object-cover transform transition-transform duration-700 ease-out group-hover:scale-105 "
+                  className="w-full h-[clamp(220px,32svh,300px)] sm:h-[420px] lg:h-[clamp(380px,54vh,560px)] object-cover transform transition-transform duration-700 ease-out group-hover:scale-105 "
                   loading="eager" fetchPriority="high" decoding="async"
                 />
 
@@ -140,15 +140,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </span>
                 </div>
 
-                <div className="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 px-3 py-1 rounded-full bg-[#18345F]/90 border border-[#EAA023]/60 text-[10px] text-[#EAA023] tracking-wider uppercase font-bold backdrop-blur-md shadow-md">
-                  {t.hero.quickViewHint}
-                </div>
-
                 {/* Bottom Architectural Caption Overlay */}
                 <div className="v4-hero-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#18345F] via-[#18345F]/80 to-transparent pt-12 pb-4 px-4 sm:px-5 flex items-end justify-between text-white">
                   <div>
                     <p className="text-[10px] font-mono uppercase tracking-widest text-[#EAA023] font-semibold">
-                      ARCHITECTURAL HARDWARE
+                      {t.hero.quickViewHint} ↗
                     </p>
                     <p className="text-xs sm:text-sm font-bold text-white tracking-wide">
                       {heroAsset.title}
@@ -186,7 +182,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     : 'text-slate-400 hover:text-white'
                   }`}
               >
-                {isRtl ? '۱. سویچ تک تکمه' : '1. Single Switch'}
+                {isRtl ? 'یک تکمه' : 'Single'}
               </button>
 
               <button
@@ -201,7 +197,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     : 'text-slate-400 hover:text-white'
                   }`}
               >
-                {isRtl ? '۲. سویچ دو تکمه' : '2. Dual Switch'}
+                {isRtl ? 'دو تکمه' : 'Dual'}
               </button>
 
               <button
@@ -216,7 +212,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     : 'text-slate-400 hover:text-white'
                   }`}
               >
-                {isRtl ? '۳. ساکت برق ارت‌دار' : '3. Power Socket'}
+                {isRtl ? 'ساکت' : 'Socket'}
               </button>
             </div>
 
