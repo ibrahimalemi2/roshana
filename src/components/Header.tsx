@@ -116,7 +116,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <img
                   src={isDark ? '/assets/roshna-logo-1024-white.png' : '/assets/roshna-logo-1024.png'}
                   alt="ROSHNA"
-                  className="h-7 sm:h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  className="h-7 sm:h-10 w-auto max-[390px]:max-w-[calc(100vw-236px)] object-contain transition-transform duration-300 group-hover:scale-105"
                   loading="eager"
                   decoding="async"
                 />
